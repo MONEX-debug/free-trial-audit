@@ -4,7 +4,7 @@ description: Audit an AI tool, app, or SaaS free trial or free tier before signi
 license: MIT
 metadata:
   author: MONEX-debug
-  version: "0.1.2"
+  version: "0.1.3"
 ---
 
 # Free Trial Audit
