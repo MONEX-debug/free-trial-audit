@@ -1,10 +1,10 @@
 ---
 name: free-trial-audit
-description: Audit an AI tool, app, or SaaS free trial or free tier before signing up, entering a card, or paying. Use when the user asks whether a tool is really free, worth trying, safe to sign up for, what a trial will charge, how to cancel, or to compare free plans. Produces a claim-by-claim evidence ledger, a money-risk check, an exit plan with a cancel-by date, and a Go, Trial-with-guardrails, or Skip verdict.
+description: Audit an AI tool, app, or SaaS free trial or free tier before signing up, entering a card, or paying, including handed-over accounts with prepaid credits. Use when the user asks whether a tool is really free, worth trying, safe to sign up for, what a trial will charge, how to cancel, to compare free plans, or whether to accept a pre-created account, shared OTP inbox, or referral-farmed credits. Produces a claim-by-claim evidence ledger, money-risk and account-ownership checks, an exit plan with a cancel-by date, and a Go, Trial-with-guardrails, or Skip verdict.
 license: MIT
 metadata:
   author: MONEX-debug
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Free Trial Audit
@@ -25,6 +25,8 @@ it, and the ledger records where and when it was confirmed.
 - Checking whether a tool works in the user's country, currency, or
   payment method before investing setup time.
 - Before renewing, upgrading, or letting a trial convert.
+- Someone offers a pre-created account, shared OTP inbox, or prepaid credits
+  obtained by referral farming or a bypass script.
 
 ## When not to use
 
@@ -47,9 +49,11 @@ so get them before researching.
 
 List every material claim separately: price after trial, trial length,
 card required or not, free-tier limits (seats, credits, exports, watermark,
-commercial use), and availability in the user's country. For each claim,
-find the primary source and record claim, source URL, date checked, and
-status: confirmed, contradicted, or unverified. Use the template in
+commercial use), availability in the user's country, who created the
+account, who controls login and recovery, and how any credits were
+obtained. For each claim, find the primary source and record claim,
+source URL, date checked, and status: confirmed, contradicted, or
+unverified. Use the template in
 `assets/evidence-ledger.md`. A claim with no primary source stays
 unverified — say so, never fill the gap with a guess or a review site's
 paraphrase.
@@ -70,7 +74,7 @@ Work through `references/red-flags.md`. At minimum establish:
 If the cancellation path cannot be found in public docs, treat that as a
 finding, not a detail.
 
-### 4. Run the data and lock-in check
+### 4. Run the data, account-ownership, and lock-in check
 
 - What data must be uploaded to get value, and do the terms allow the
   provider to train on it or share it? Note opt-outs if they exist.
@@ -80,6 +84,11 @@ finding, not a detail.
   its data?
 - Permissions: what account connections (Google, GitHub, social, wallet)
   does signup demand, and are they necessary for the job?
+- Ownership: did the user create the account, and do they exclusively
+  control its inbox, phone number, and recovery path? Handed-over
+  accounts, shared OTP inboxes, and referral-farmed or bypass-created
+  credits are a stop item — verdict Skip (see
+  `references/case-handed-over-accounts.md`).
 
 ### 5. Test the free tier against the real job
 
@@ -88,6 +97,8 @@ a month" against "needs 10". If the free tier cannot complete one real
 unit of work end to end, it is a demo, not a free plan — label it that way.
 Where a hands-on test is possible without payment or card entry, prefer
 one small real test over any amount of reading, and record what happened.
+Never test a handed-over account by logging into it; a successful login
+proves only momentary access, not ownership or safety.
 
 ### 6. Set the exit plan before entry
 
@@ -108,14 +119,18 @@ End with exactly one verdict, tied to the user's constraints:
   cancel-by date set, no card / virtual card, export before day X,
   specific data kept out.
 - **Skip** — claim contradicted, hidden charge or card trap, no findable
-  cancellation path, free tier cannot do the job, or unavailable to the
-  user. Name the single decisive reason first.
+  cancellation path, free tier cannot do the job, unavailable to the user,
+  or the account is handed over with recovery controlled by someone else.
+  Name the single decisive reason first.
 
 ## Guardrails
 
 - Never enter a card, start a paid plan, or create an account on the
   user's behalf as part of an audit. The audit ends at the decision; the
   user performs signup and payment steps themselves.
+- Never download credential lists, open shared OTP inboxes, or log into
+  handed-over accounts to verify an offer. Audit the public claim, who
+  controls recovery, and whether the provider itself confirms the offer.
 - Never state a price, limit, or date that is not in the ledger with a
   source and check date. Prices and trial terms change; re-check instead
   of remembering.
@@ -144,8 +159,9 @@ End with exactly one verdict, tied to the user's constraints:
 ## Money risk
 <card, auto-convert, exact charge, cancellation path, traps found>
 
-## Data and lock-in
-<training/sharing, export on free plan, deletion, permissions demanded>
+## Data, account ownership, and lock-in
+<training/sharing, export on free plan, deletion, permissions demanded,
+who created the account, who controls recovery, how credits were obtained>
 
 ## Free tier vs the real job
 <limits with numbers against the task; demo or usable plan>
