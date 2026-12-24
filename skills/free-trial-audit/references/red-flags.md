@@ -27,6 +27,29 @@ zero-budget user; record it in the ledger either way.
 - [ ] No documented account/data deletion path
 - [ ] Sensitive documents or credentials required just to evaluate
 
+## Account ownership
+
+- [ ] The "free" account was created by someone else and handed over
+- [ ] Login or recovery depends on an inbox, phone number, or OTP link
+      the user does not exclusively control
+- [ ] Credits were obtained by referral farming, a bypass script, or
+      bulk-created accounts rather than the provider's normal offer
+- [ ] The balance, expiry, or quota claim cannot be checked on the
+      provider's own pricing, terms, or account pages
+- [ ] Access links are time-limited, shared publicly, or reported broken
+      by other recipients
+- [ ] Features are locked to the country or identity used at creation
+- [ ] Using the account means building work, history, or connected data
+      inside an account that can be reclaimed or revoked
+
+Any one of the first three is a stop item: verdict **Skip**. A successful
+login proves only momentary access. It does not prove ownership, that the
+credits are legitimate, or that they will remain available. Do not verify
+such offers by downloading credential lists, opening shared OTP inboxes,
+or logging into handed-over accounts; audit the public claim, who controls
+recovery, and whether the provider itself confirms the offer. See
+`case-handed-over-accounts.md` for a worked example.
+
 ## Lock-in
 
 - [ ] Export disabled, watermarked, or resolution-capped on free plan
