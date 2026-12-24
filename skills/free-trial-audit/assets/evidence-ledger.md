@@ -20,8 +20,11 @@
 - Refund window:
 - Traps found:
 
-## Data and lock-in
+## Data, account ownership, and lock-in
 
+- Account created by:
+- Login/recovery controlled by:
+- Credits obtained how:
 - Training/sharing of uploads:
 - Export on free plan:
 - Account/data deletion:
