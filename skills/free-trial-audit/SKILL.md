@@ -4,7 +4,7 @@ description: Audit an AI tool, app, or SaaS free trial or free tier before signi
 license: MIT
 metadata:
   author: MONEX-debug
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # Free Trial Audit
@@ -173,7 +173,10 @@ look, guardrails: no card entry, test with throwaway footage only.
 
 ## References
 
-- `references/red-flags.md` — the money, data, and lock-in checklist.
+- `references/red-flags.md` — the money, data, account-ownership, and
+  lock-in checklist.
+- `references/case-handed-over-accounts.md` — worked Skip example:
+  pre-created accounts with prepaid credits and shared recovery control.
 - `references/evidence-rules.md` — what counts as proof for a claim.
 - `assets/evidence-ledger.md` — copyable ledger and report template.
 - `scripts/trial_dates.py` — deterministic trial/cancel-by date maths.
