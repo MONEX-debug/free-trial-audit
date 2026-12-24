@@ -49,8 +49,8 @@ The skill is readable before install: one `SKILL.md`, reference
 checklists with a worked case, one template, and one small stdlib-only
 Python script that does
 date maths and makes no network calls. The audit never enters a card,
-starts a paid plan, or creates an account on your behalf — it ends at the
-decision.
+starts a paid plan, creates an account on your behalf, or logs into a
+handed-over account — it ends at the decision.
 
 ## License
 
